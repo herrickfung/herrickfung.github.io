@@ -10,8 +10,8 @@
   --global-code-bg-color: #{$code-bg-color-light};
   --global-text-color: #{$black-color};
   --global-text-color-light: #{$my-gold-color};
-  --global-theme-color: #{$my-dark-red-color};
-  --global-hover-color: #{$my-dark-red-color};
+  --global-theme-color: #{$my-blue-color};
+  --global-hover-color: #{$my-blue-color};
   --global-hover-text-color: #{$white-color};
   --global-footer-bg-color: #{$grey-color-dark};
   --global-footer-text-color: #{$grey-color-light};
@@ -29,6 +29,8 @@
   --global-back-to-top-text-color: #{$white-color};
   --global-newsletter-bg-color: #{$white-color};
   --global-newsletter-text-color: #{$black-color};
+  /* Font family for the entire site. Change this variable to switch fonts. */
+  --global-font-family: 'CMU Sans Serif';
 
   --global-tip-block: #42b983;
   --global-tip-block-bg: #e2f5ec;
@@ -82,8 +84,8 @@ html[data-theme="dark"] {
   --global-code-bg-color: #{$code-bg-color-dark};
   --global-text-color: #{$grey-color-light};
   --global-text-color-light: #{$grey-color};
-  --global-theme-color: #{$my-light-green-color};
-  --global-hover-color: #{$my-light-green-color};
+  --global-theme-color: #{$my-light-blue-color};
+  --global-hover-color: #{$my-light-blue-color};
   --global-hover-text-color: #{$white-color};
   --global-footer-bg-color: #{$grey-color-light};
   --global-footer-text-color: #{$grey-color-dark};
@@ -123,6 +125,11 @@ html[data-theme="dark"] {
   }
 }
 
+/* Apply global font variable to the root html so it cascades everywhere */
+html {
+  font-family: var(--global-font-family);
+}
+
 html[data-theme-setting="dark"] {
   #light-toggle-system {
     display: none;
@@ -159,3 +166,23 @@ html[data-theme-setting="light"] {
     display: block;
   }
 }
+
+/* Force CMU Sans Serif site-wide. This uses !important to override vendor
+   styles such as Bootstrap/MDB that set font-family directly. */
+html,
+body,
+input,
+textarea,
+select,
+button,
+h1,h2,h3,h4,h5,h6,
+.h1,.h2,.h3,.h4,.h5,.h6,
+.navbar,
+.nav-link,
+.navbar-brand,
+.card,
+.btn,
+pre,code {
+  font-family: var(--global-font-family) !important;
+}
+

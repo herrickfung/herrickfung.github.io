@@ -1,11 +1,10 @@
 ---
 layout: about
-title: about
+title: Home
 permalink: /
-subtitle: Something
 
 profile:
-  align: left
+  align: right
   image: profile.png
   image_circular: true # crops the image to make it circular
   # more_info: >
@@ -27,8 +26,11 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-Write your biography here. Tell the world about yourself. Link to your favorite [subreddit](http://reddit.com). You can put a picture in, too. The code is already in, just name your picture `prof_pic.jpg` and put it in the `img/` folder.
+I study how people see, with a focus on how each of us experience and interact with the world differently.
+Specifically, I'm particularly interested in the subjective side of perception and the individual differences that shape our unique perceptual experiences, even when seeing the exact same thing.
+This includes perceptual similarity, confidence, and metacognition.
+I investigate these phenomenon using a combination of psychophysics, neural networks, neuroimaging, and computational modeling.
+Learn more about my research over here.
 
-Put your address / P.O. box / other info right below your picture. You can also disable any of these elements by editing `profile` property of the YAML header of your `_pages/about.md`. Edit `_bibliography/papers.bib` and Jekyll will render your [publications page](/al-folio/publications/) automatically.
-
-Link to your social media connections, too. This theme is set up to use [Font Awesome icons](https://fontawesome.com/) and [Academicons](https://jpswalsh.github.io/academicons/), like the ones below. Add your Facebook, Twitter, LinkedIn, Google Scholar, or just disable all of them.
+I'm a currently PhD student in Cognition & Brain Science at Georgia Tech, where I work in the Computation of Subjective Perception Lab with Dr. Dobromir Rahnev.
+Before joining Georgia Tech, I completed an MPhil in Cognitive Psychology and Neuroscience at the University of Hong Kong, working with Prof. William Hayward and Prof. Janet Hsiao, and a Bachelor’s degree in Psychology at Hong Kong Shue Yan University.

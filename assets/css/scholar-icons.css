@@ -3,6 +3,10 @@
  * License – Fonts: SIL OFL 1.1, Codes: MIT License, Icons: CC BY 4.0
  */
 
+ ---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+
 @font-face {
   font-family: "Scholar Icons";
   src: url("../fonts/scholar-icons.eot");
