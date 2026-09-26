@@ -3,15 +3,15 @@ const ninja = document.querySelector('ninja-keys');
 
 // add the home and posts menu items
 ninja.data = [{
-    id: "nav-home",
-    title: "Home",
+    id: "nav-about",
+    title: "About",
     section: "Navigation",
     handler: () => {
       window.location.href = "/";
     },
   },{id: "nav-research",
           title: "Research",
-          description: "",
+          description: "How the mind rates its own perception, and why no two minds experience it quite the same way.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/reserach/";
@@ -23,19 +23,19 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/publications/";
           },
+        },{id: "nav-teaching",
+          title: "Teaching",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/teaching/";
+          },
         },{id: "nav-cv",
           title: "CV",
           description: "",
           section: "Navigation",
           handler: () => {
             window.location.href = "/cv/";
-          },
-        },{id: "nav-blog",
-          title: "Blog",
-          description: "",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/blog/";
           },
         },{id: "dropdown-bookshelf",
               title: "bookshelf",
@@ -73,7 +73,19 @@ ninja.data = [{
             window.open("https://medium.com/@al-folio/displaying-external-posts-on-your-al-folio-blog-b60a1d241a0a?source=rss-17feae71c3c4------2", "_blank");
           
         },
-      },{
+      },{id: "news-i-presented-a-talk-a-re-analysis-of-55-experiments-reveals-two-factors-that-drive-confidence-for-error-trials-at-vss-2026",
+          title: 'I presented a talk, A re-analysis of 55 experiments reveals two factors that...',
+          description: "",
+          section: "News",},{id: "news-i-ll-be-attending-the-computational-neuroscience-vision-summer-school-at-cold-spring-harbor-laboratory",
+          title: 'I’ll be attending the Computational Neuroscience: Vision summer school at Cold Spring Harbor...',
+          description: "",
+          section: "News",},{id: "news-excited-to-share-that-metacognition-and-meta-metacognition-for-common-perceptual-experiences-has-been-accepted-at-the-journal-of-experimental-psychology-human-perception-and-performance",
+          title: 'Excited to share that Metacognition and meta-metacognition for common perceptual experiences has been...',
+          description: "",
+          section: "News",},{id: "news-new-preprint-alert-zero-shot-evaluations-expose-structured-generalization-gaps-of-predictive-models-of-the-brain-is-now-on-biorxiv-and-under-review",
+          title: 'New preprint alert! Zero-shot evaluations expose structured generalization gaps of predictive models of...',
+          description: "",
+          section: "News",},{
         id: 'social-email',
         title: 'email',
         section: 'Socials',
