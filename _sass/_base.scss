@@ -39,6 +39,15 @@ a,
 table.table a {
   color: var(--global-theme-color);
 
+  &:visited {
+    color: var(--global-theme-color);
+  }
+
+  em,
+  strong {
+    color: inherit;
+  }
+
   &:hover {
     color: var(--global-theme-color);
     text-decoration: underline;
@@ -54,6 +63,10 @@ table.table a {
   &.table-bordered {
     border: 1px solid var(--global-divider-color) !important;
   }
+}
+
+.news th {
+  font-weight: normal;
 }
 
 blockquote {
@@ -720,11 +733,11 @@ footer.sticky-bottom {
   }
 
   h2.bibliography {
-    color: var(--global-divider-color);
+    color: var(--global-text-color);
     border-top: 1px solid var(--global-divider-color);
     padding-top: 1rem;
     margin-top: 2rem;
-    text-align: right;
+    text-align: left;
   }
 
   ol.bibliography {
@@ -779,6 +792,7 @@ footer.sticky-bottom {
         > em {
           border-bottom: 1px solid;
           font-style: normal;
+          font-weight: 600;
         }
 
         > span.more-authors {

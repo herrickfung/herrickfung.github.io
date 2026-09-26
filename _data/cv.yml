@@ -1,97 +1,288 @@
+---
 - title: General Information
   type: map
   contents:
     - name: Full Name
-      value: Albert Einstein
-    - name: Date of Birth
-      value: 14th March 1879
-    - name: Languages
-      value: English, German
+      value: Herrick Fung
+    - name: Contact
+      links:
+        - name: Email
+          link: mailto:herrickfung@gmail.com
+        - name: Google Scholar
+          link: https://scholar.google.com.hk/citations?user=OmiXWjkAAAAJ&hl=zh-TW&authuser=1
+        - name: GitHub
+          link: https://github.com/herrickfung
+        - name: Bluesky
+          link: https://bsky.app/profile/herrickfung.bsky.social
+    - name: Last Updated
+      value: September 2026
 
 - title: Education
   type: time_table
   contents:
-    - title: PhD
-      institution: University of Zurich, Zurich, Switzerland
-      year: 1905
+    - title: PhD in Psychology (Cognition and Brain Sciences)
+      institution: Georgia Institute of Technology, US
+      year: Expected May 2028
       description:
-        - Description 1.
-        - Description 2.
-        - title: Description 3.
-          contents:
-            - Sub-description 1.
-            - Sub-description 2.
-    - title: Federal teaching diploma
-      institution: Eidgenössische Technische Hochschule, Zurich, Switzerland
-      year: 1900
+        - "<strong>Advisor:</strong> Dobromir Rahnev"
+    - title: MPhil in Cognitive Psychology/Neuroscience
+      institution: The University of Hong Kong, HK
+      year: 2021 – 2023
       description:
-        - Description 1.
-        - Description 2.
+        - '<strong>Thesis:</strong> <a href="https://hub.hku.hk/handle/10722/352820" target="_blank">From Parts, Whole, to Recognition in Face and Ensemble Processing</a>'
+        - "<strong>Advisor:</strong> William Hayward & Janet Hsiao"
+    - title: BSSc (Hons) in Psychology
+      institution: Hong Kong Shue Yan University, HK
+      year: 2018 – 2021
+      description:
+        - "<strong>Thesis:</strong> The Role of Spatial Attention in Orientation Ensemble Perception"
+        - "<strong>Advisor:</strong> Alex Li"
+    - title: "Additional Training: Computational Neuroscience — Vision (Class of 2026)"
+      institution: Cold Spring Harbor Laboratory, US
 
-- title: Experience
+- title: Awards & Scholarships
   type: time_table
   contents:
-    - title: Professor of Theoretical Physics
-      institution: Institute for Advanced Study, Princeton University
-      year: 1933 - 1955
+    - title: Postgraduate Scholarship
+      year: 2021 – 2023
       description:
-        - Description 1.
-        - Description 2.
-        - title: Description 3.
-          contents:
-            - Sub-description 1.
-            - Sub-description 2.
-    - title: Visiting Professor
-      institution: California Institute of Technology, Pasadena, California, US
-      year: 1933
+        - Covers full costs of graduate studies at The University of Hong Kong
+    - title: Academic Programme Achievement Award
+      year: 2021
       description:
-        - Description 1.
-        - Description 2.
-
-    - title: Director
-      institution: Kaiser Wilhelm Institute for Physics, Berlin, Germany.
-      year: 1917-1933
-
-    - title: Professor of Theoretical Physics
-      institution: Karl-Ferdinand University, Prague, Czechoslovakia
-      year: 1911 - 1917
+        - "Hong Kong Shue Yan University — awarded for graduating top of the class"
+    - title: Outstanding Performance Scholarship
+      year: 2021
       description:
+        - Self-Financing Post-Secondary Scholarship Scheme, HKSAR
+    - title: President's List
+      year: 2019 & 2020
+      description:
+        - Hong Kong Shue Yan University
 
-    - title: Associate Professor of Theoretical Physics
-      institution: University of Zurich, Zurich, Switzerland
-      year: 1909 - 1911
-
-- title: Open Source Projects
+- title: Grants & Funding
   type: time_table
   contents:
-    - title: <a href="https://github.com/alshedivat/al-folio">al-folio</a>
-      year: 2015-now
-      description: A beautiful, simple, clean, and responsive Jekyll theme for academics.
+    - title: CoCo Pilot Grant (PI)
+      institution: Computational Cognition (CoCo) Center, Georgia Tech, US
+      year: Dec 2025 – May 2026
+      description:
+        - "<strong>Project:</strong> OmniSight: An image-computable model of human visual behavior"
+        - "<strong>Total amount:</strong> $2,000"
 
-- title: Honors and Awards
-  type: time_table
-  contents:
-    - year: 1921
-      items:
-        - Nobel Prize in Physics
-        - Matteucci Medal
-    - year: 2029
-      items:
-        - Max Planck Medal
-
-- title: Academic Interests
-  type: nested_list
-  contents:
-    - title: Topic 1.
-      items:
-        - Description 1.
-        - Description 2.
-    - title: Topic 2.
-      items:
-        - Description 1.
-        - Description 2.
-
-- title: Other Interests
+- title: Publications, Conferences, & Presentations
   type: list
   contents:
-    - <u>Hobbies:</u> Hobby 1, Hobby 2, etc.
+    - |
+      <p class="font-italic small mb-2">* indicates equal contribution</p>
+      <h5 class="font-weight-bold">Journal Articles</h5>
+      <ol>
+        <li>Y. Gao, <strong>H. Fung</strong>, &amp; D. Rahnev. (in press) Metacognition and meta-metacognition for common perceptual experiences. <em>Journal of Experimental Psychology: Human Perception and Performance</em>. <a href="https://doi.org/10.31234/osf.io/3jrmw" target="_blank">Preprint</a>. <a href="https://osf.io/mtpbk/" target="_blank">Data &amp; Code</a>.</li>
+        <li>K. Xue*, <strong>H. Fung*</strong>, &amp; D. Rahnev. (2026) Stimulus reliability but not boundary distance manipulations violate the folded-X pattern of confidence. <em>Cognition, 272</em>, 106490. <a href="https://doi.org/10.1016/j.cognition.2026.106490" target="_blank">Link to Article</a>. <a href="https://osf.io/nu4b7/" target="_blank">Data &amp; Code</a>.</li>
+        <li>M. Shekhar, <strong>H. Fung</strong>, K. Saxena, F. Rafiei, &amp; D. Rahnev. (2025) Using artificial neural networks to reveal the human confidence computation. <em>PLOS Computational Biology, 21</em>(12): e1013827. <a href="https://doi.org/10.1371/journal.pcbi.1013827" target="_blank">Link to Article</a>. <a href="https://osf.io/xcv98/" target="_blank">Data &amp; Code</a>.</li>
+        <li><strong>H. Fung</strong>, M. Shekhar, K. Xue, M. Rausch, &amp; D. Rahnev. (2025) Similarities and differences in the effect of different stimulus manipulations on accuracy and confidence. <em>Consciousness and Cognition, 136</em>, 103942. <a href="https://doi.org/10.1016/j.concog.2025.103942" target="_blank">Link to Article</a>. <a href="https://github.com/herrickfung/4m_data_code" target="_blank">Data &amp; Code</a>. <a href="https://dailyneuron.com/subjective-confidence-poor-judge-of-reality/" target="_blank">Media coverage</a>.</li>
+      </ol>
+    - |
+      <h5 class="font-weight-bold">Preprints / Submitted Manuscripts</h5>
+      <ol>
+        <li><strong>H. Fung</strong>, N.A.R. Murty, &amp; D. Rahnev. (under review) Individual differences in artificial neural networks capture individual differences in human behavior. <a href="https://www.biorxiv.org/content/10.64898/2026.02.10.705061" target="_blank">Preprint</a>. <a href="https://github.com/herrickfung/midb_data_code" target="_blank">Data &amp; Code</a>.</li>
+        <li>M.L. Green, <strong>H. Fung</strong>, &amp; D. Rahnev. (under review) Testing the reproducibility, replicability, and robustness of Robinson and Brady (2023). <a href="https://osf.io/eqy6t/files/q6rp8" target="_blank">Preprint</a>. <a href="https://osf.io/eqy6t" target="_blank">Data &amp; Code</a>.</li>
+        <li>R. Wang, M. Deb, A. Abate, A. Dipani, K. Dudipala, S. Chillarege, K. Ravikanti, Y. Li, H. Al Tahan, R. Koushik, E. Mieczkowski, <strong>H. Fung</strong>, N. Kanwisher, &amp; N. A. Ratan Murty. (under review) Zero-shot evaluations expose structured generalization gaps of predictive models of the brain.</li>
+      </ol>
+    - |
+      <h5 class="font-weight-bold">Manuscripts in Preparation</h5>
+      <ol>
+        <li><strong>H. Fung</strong>, X. Li, &amp; D. Rahnev. (in prep) A two-factor model of confidence in errors.</li>
+        <li><strong>H. Fung</strong>, J. Hsiao, &amp; W.G. Hayward. (in prep) Individual differences in eye movements and perceptual averaging mechanisms.</li>
+        <li><strong>H. Fung</strong>, J. Hsiao, &amp; W.G. Hayward. (in prep) Differential effects of attention on facial features and face processing.</li>
+      </ol>
+    - |
+      <h5 class="font-weight-bold">Conference Presentations</h5>
+      <ol>
+        <li><strong>H. Fung</strong>, X. Li, &amp; D. Rahnev (2026). A re-analysis of 55 experiments reveals two factors that drive confidence for error trials. VSS2026, Florida (<strong><em>Talk</em></strong>). <a href="https://youtu.be/Yozzjjx-U_4" target="_blank">Video</a>.</li>
+        <li>R. Wang, M. Deb, A. Abate, A. Dipani, S. Chillarege, K. Ravikanti, K. Dudipala, Y. Li, H. Al-Tahan, R. Koushik, <strong>H. Fung</strong>, Y.-Y. Chen, N. McNeal, N. Kanwisher, &amp; N. A. R. Murty (2026). Cortex: A unified framework for evaluating the predictive and cognitive alignment of vision models entirely zero-shot. VSS2026, Florida (<strong><em>Talk</em></strong>). <a href="https://youtu.be/KvrTyFxjHUg" target="_blank">Video</a>.</li>
+        <li><strong>H. Fung</strong>, A. Dipani, H. Al-Tahan, R.C. Wilson, N.A.R. Murty, &amp; D. Rahnev (2026). OmniSight: An image-computable model of human visual behavior. Center of Excellence in Computational Cognition (CoCo) Conference 2026, Georgia Tech (<strong><em>Spotlight Talk</em></strong> + Poster). <a href="https://drive.google.com/file/d/1kZ91cvFuZ-X_xJ24-_Ktch_Ywi46YQrl/view?usp=drive_link" target="_blank">Poster</a>.</li>
+        <li><strong>H. Fung</strong>, N.A.R. Murty, &amp; D. Rahnev (2025). Human-like individual differences emerge from random weight initializations in neural networks. UniReps Workshop, NeurIPS2025, San Diego (Poster). <a href="https://www.biorxiv.org/content/10.1101/2025.10.25.684448v1" target="_blank">Preprint</a>. <a href="https://drive.google.com/file/d/1u5aA1volrd-rofX4qPdazpI8It7d8qUq/view?usp=sharing" target="_blank">Poster</a>.</li>
+        <li><strong>H. Fung</strong>, N.A.R. Murty, &amp; D. Rahnev (2025). Human-like individual differences emerge from random weight initializations in neural networks. Data on the Brain &amp; Mind Workshop, NeurIPS2025, San Diego (Poster). <a href="https://www.biorxiv.org/content/10.1101/2025.10.25.684448v1" target="_blank">Preprint</a>. <a href="https://drive.google.com/file/d/1u5aA1volrd-rofX4qPdazpI8It7d8qUq/view?usp=sharing" target="_blank">Poster</a>.</li>
+        <li><strong>H. Fung</strong>, N.A.R. Murty, &amp; D. Rahnev (2025). Large behavioral differences among deep neural networks that share the same architecture and training. VSS2025, Florida (Poster). <a href="https://jov.arvojournals.org/article.aspx?articleid=2810023" target="_blank">Abstract</a>. <a href="https://drive.google.com/file/d/1Bo8c0BPQ-oszXZm6gHBRsW4l_e14cbGc/view?usp=drive_link" target="_blank">Poster</a>.</li>
+        <li><strong>H. Fung</strong>, N.A.R. Murty, &amp; D. Rahnev (2025). Individual differences in artificial neural network mimic individual differences in human behavior. 2025 Frontiers in Science: Intelligence, Georgia Tech (<strong><em>Spotlight Talk</em></strong> + Poster). <a href="https://drive.google.com/file/d/1gbwyXHg9qYuy3pOvaRo8qFlljT1uQWr9/view?usp=drive_link" target="_blank">Poster</a>.</li>
+        <li>K. Xue, <strong>H. Fung</strong>, &amp; D. Rahnev (2025). Distinct effects of stimulus reliability and boundary distance on confidence and accuracy in perceptual decision making. VSS2025, Florida (Poster). <a href="https://jov.arvojournals.org/article.aspx?articleid=2810352" target="_blank">Abstract</a>.</li>
+        <li><strong>H. Fung</strong> &amp; D. Rahnev (2024). Different stimulus manipulations produce dissociable confidence-accuracy relationships. VSS2024, Florida (<strong><em>Talk</em></strong>). <a href="https://jov.arvojournals.org/article.aspx?articleid=2801310" target="_blank">Abstract</a>. <a href="https://youtu.be/qNJEn2ognU0" target="_blank">Video</a>.</li>
+        <li>W.G. Hayward, <strong>H. Fung</strong>, &amp; J. Hsiao (2024). Individual differences in eye movements and perceptual averaging. VSS2024, Florida (Poster). <a href="https://jov.arvojournals.org/article.aspx?articleid=2801223" target="_blank">Abstract</a>. <a href="https://drive.google.com/file/d/1hysCXSIeHQ_q1u3uYiYYAk0qb4dBUUGu/view?usp=drive_link" target="_blank">Poster</a>.</li>
+        <li><strong>H. Fung</strong>, J. Hsiao, &amp; W.G. Hayward. (2023). Illusory Conjunction in Faces. VSS2023, Florida (Poster). <a href="https://jov.arvojournals.org/article.aspx?articleid=2791811" target="_blank">Abstract</a>. <a href="https://drive.google.com/file/d/1JL6y5eCILvIkphoyBHt9CQkleCU9u1x7/view?usp=drive_link" target="_blank">Poster</a>.</li>
+        <li><strong>H. Fung</strong>, J. Hsiao, &amp; W.G. Hayward. (2022). From Parts, Whole, to Recognition: The Attentional Mechanism of Holistic Face Processing. 8th Departmental Research Postgraduate Symposium, The University of Hong Kong, Hong Kong (<strong><em>Talk</em></strong>).</li>
+        <li>M.Y.C. Yau, <strong>H.H.Y. Fung</strong>, Z.O.Y. Cheng, R. Kaur, N.N. Chan, P.L. Tang, &amp; M.C.C. Kuo. (2018). The Effect of Multisensory Stimulations on Depressive Symptoms and Psychological well-being of Mildly Cognitive Impaired Institutionalized Elderlies — A Pilot Study. International Alzheimer's Disease Conference, Hong Kong (Poster).</li>
+      </ol>
+    - |
+      <h5 class="font-weight-bold">Invited Talks</h5>
+      <ol>
+        <li>Oct 29, 2025 — Human-like individual differences emerge from random weight initializations in neural networks; presented in the Brownbag lunchtime seminar at Georgia Institute of Technology.</li>
+        <li>Apr 16, 2025 — Individual differences in ANNs mimic individual differences in human behavior; presented in the Vision Cognition Computation Lab (Murty Lab) at Georgia Institute of Technology.</li>
+        <li>Feb 19, 2025 — Similarities and differences in the effects of different stimulus manipulations on confidence and accuracy; presented in the Brownbag lunchtime seminar at Georgia Institute of Technology.</li>
+        <li>Jun 14, 2024 — Similarities and differences in the effects of different stimulus manipulations on confidence and accuracy; presented in the Vision Cognition Computation Lab (Murty Lab) at Georgia Institute of Technology.</li>
+        <li>Nov 15, 2023 — Modelling perceptual average with eye-tracking data; presented in the Brownbag lunchtime seminar at Georgia Institute of Technology.</li>
+        <li>May 20, 2022 — The Cognitive Mechanism of Ensemble Perception; presented in the Brown Bag Lunchtime Seminar at The University of Hong Kong.</li>
+      </ol>
+
+- title: Media Coverage
+  type: list
+  contents:
+    - 'Featured in <em>Daily Neuron</em>: “Subjective Confidence Is a Poor Judge of Reality, New Study Reveals” (Oct 2025) — summary article covering Fung et al. (2025), <em>Consciousness and Cognition</em>. <a href="https://dailyneuron.com/subjective-confidence-poor-judge-of-reality/" target="_blank">Read the article</a>.'
+
+- title: Reviewing
+  type: list
+  contents:
+    - "<strong>Ad hoc reviewer:</strong> PNAS, eLife, Scientific Reports, Data on the Brain & Mind (DBM) @ NeurIPS2025, Unifying Representations of Neural Models (UniReps) @ NeurIPS2025, CogSci2023"
+
+- title: Mentoring
+  type: nested_list
+  contents:
+    - title: "Georgia Tech (Total: 10 Undergraduate Research Assistants)"
+      items:
+        - Anna Mills — Presidential Undergraduate Research Award (PURA) winner
+        - Xinyue Li — co-author, conference abstract
+        - Krish Saxena — co-author, journal article
+        - Michael Sheng
+        - Mrityunjay Sivakumar
+        - Sathwik Doddi
+        - Krishna Kocherla
+        - Satyapragnya Kar
+        - Rahul Iyer
+        - Ria Nayar
+    - title: "HKU (Total: 4 Undergraduate Research Assistants)"
+      items:
+        - Adrian Kwok
+        - Divina Sum
+        - Heather Lau
+        - Anson Ngai
+
+- title: Teaching
+  type: time_table
+  contents:
+    - title: "Graduate Teaching Assistant, PSYC1101 — Introduction to General Psychology"
+      institution: Georgia Institute of Technology
+      year: Fall 2026
+    - title: "Graduate Teaching Assistant, PSYC3803 — How to Think"
+      institution: Georgia Institute of Technology
+      year: Spring 2026
+    - title: "Graduate Teaching Assistant, PSYC2210 — Social Psychology"
+      institution: Georgia Institute of Technology
+      year: Summer 2025
+    - title: "Graduate Teaching Assistant, PSYC4090 — Cognitive Neuroscience"
+      institution: Georgia Institute of Technology
+      year: Spring 2025
+    - title: "Graduate Teaching Assistant, PSYC2240 — Personality Theory"
+      institution: Georgia Institute of Technology
+      year: Fall 2023
+      description:
+        - Held office hours, graded assignments, assisted in creating exam questions and rubrics
+    - title: "Tutor, PSYC3068 — Advanced Cognitive Psychology"
+      institution: The University of Hong Kong
+      year: Spring 2022
+      description:
+        - Responsible for preparing tutorial materials, tutoring, and grading assignments for a class of 24 senior year students. Initiated two practical workshops on PsychoPy experiment building and behavioral data analysis
+    - title: "Tutor, PSYC2007 — Cognitive Psychology"
+      institution: The University of Hong Kong
+      year: Fall 2021
+      description:
+        - Responsible for preparing tutorial materials, tutoring, and grading assignments for a class of 45 junior year students
+    - title: Certificate in Teaching & Learning in Higher Education
+      institution: Centre for the Enhancement of Teaching and Learning, The University of Hong Kong
+    - title: Feedback from Students
+      description:
+        - "He always teaches in an <strong>entertaining</strong> way with lots of demonstrations."
+        - "Tutorials were <strong>interesting</strong> and stimulating with various topics and discussions."
+        - "<strong>Very engaging</strong>, honest, <strong>concise</strong>, & has taught practical contents."
+        - "Their greatest strength is clarity and willingness to communicate, as well as being <strong>knowledgeable</strong> on the subjects at hand."
+        - "When discussing research papers, he displays <strong>clear and organized notes</strong> on the screen which helps slow learners like myself understand the research better."
+        - "Willing to help and have a good <strong>organization</strong> in class."
+        - "He is really <strong>supportive</strong> and responsive."
+
+- title: University & Community Services
+  type: time_table
+  contents:
+    - title: Demonstrator, Atlanta Science Festival
+      year: 2024 – 2025
+    - title: Student Representative
+      institution: Department of Counselling & Psychology, Hong Kong Shue Yan University
+      year: 2018 – 2021
+      description:
+        - Gathered and summarized classmates' opinions about their learning experience and presented them at departmental meetings
+
+- title: Memberships
+  type: list
+  contents:
+    - Vision Science Society
+
+- title: Skills
+  type: nested_list
+  contents:
+    - title: Programming / Scripting / Web
+      items:
+        - Python
+        - R
+        - MATLAB
+        - HTML
+        - CSS
+        - JavaScript
+        - LaTeX
+        - Bash
+    - title: Python Libraries
+      items:
+        - PsychoPy
+        - PyTorch
+        - Scikit-learn
+        - fMRIPrep
+        - Nilearn
+        - NumPy
+        - SciPy
+        - Pandas
+        - Matplotlib
+        - Multiprocessing
+        - Numba
+    - title: Statistics
+      items:
+        - Power analysis
+        - t-tests
+        - ANOVA
+        - MANOVA
+        - ANCOVA
+        - Mixed-effects models
+        - Regression analysis
+        - Mediation
+        - Moderation
+        - Factor analysis
+        - Structural equation modeling
+        - Bayesian analysis
+        - Psychometric curve fitting
+        - Bootstrapping
+        - Principal component analysis
+        - Multidimensional scaling
+        - Clustering
+    - title: Experimental Design & Data Collection
+      items:
+        - EEG-ERP
+        - fMRI
+        - TMS
+        - tDCS
+        - Eye-tracking
+        - Psychophysics
+        - Psychophysiology
+        - Medical record review
+        - Specimen collection
+    - title: Software
+      items:
+        - PsychoPy
+        - jsPsych
+        - E-Prime
+        - IBM SPSS
+        - JAMOVI
+        - GIMP
+        - Adobe Illustrator
+        - DaVinci Resolve
+        - Cakewalk
+    - title: Languages
+      items:
+        - Cantonese (native)
+        - English (bilingual)
+        - Mandarin (professional working)

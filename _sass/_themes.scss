@@ -30,7 +30,7 @@
   --global-newsletter-bg-color: #{$white-color};
   --global-newsletter-text-color: #{$black-color};
   /* Font family for the entire site. Change this variable to switch fonts. */
-  --global-font-family: 'CMU Sans Serif';
+  --global-font-family: 'Avenir Next', 'Avenir', -apple-system, sans-serif;
 
   --global-tip-block: #42b983;
   --global-tip-block-bg: #e2f5ec;
@@ -167,7 +167,7 @@ html[data-theme-setting="light"] {
   }
 }
 
-/* Force CMU Sans Serif site-wide. This uses !important to override vendor
+/* Force Avenir Next site-wide. This uses !important to override vendor
    styles such as Bootstrap/MDB that set font-family directly. */
 html,
 body,

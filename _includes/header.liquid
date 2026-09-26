@@ -3,8 +3,9 @@
   <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
       {% if page.permalink != '/' %}
-        <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl }}/">
+        <a class="navbar-brand title font-weight-lighter d-flex align-items-center" href="{{ site.baseurl }}/">
           <img src="{{ '/assets/img/logo.png' | relative_url }}" alt="Logo" style="height:30px;">
+          <span class="ml-2">Herrick Fung</span>
         </a>
       {% elsif site.enable_navbar_social %}
         <!-- Social Icons -->
