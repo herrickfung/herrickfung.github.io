@@ -1,0 +1,35 @@
+{% assign frames = '/assets/img/morph/' | relative_url %}
+<div class="morph">
+  <img src="{{ frames }}50.webp" width="440" height="440" alt="An animal that changes from a cat to a dog as you move the slider">
+  <div class="morph-side">
+    <h3>Is this a cat? or a dog?</h3>
+    <h4>Drag the slider to reveal my research interest</h4>
+    <input type="range" min="0" max="100" value="50" autocomplete="off" aria-label="Morph from cat to dog">
+    <p class="morph-focus" aria-live="polite"></p>
+  </div>
+</div>
+<script>
+  (() => {
+    const box = document.querySelector('.morph');
+    const [img, focus, slider] = ['img', '.morph-focus', 'input'].map((s) => box.querySelector(s));
+    // One text per third of the slider, each up to and including its position
+    const texts = [
+      [33, '<strong>Confidence and metacognition</strong><br>Are you certain that this is a cat?'],
+      [66, '<strong>Individual differences and subjective perception</strong><br>You may see a cat, but do you think others will agree?'],
+      [100, '<strong>Human and AI</strong><br>Do you think neural networks will see and decide this is a dog like we do?'],
+    ];
+    let shown;
+    const update = () => {
+      img.src = `{{ frames }}${slider.value}.webp`;
+      const now = texts.find(([end]) => slider.value <= end)[1];
+      if (now !== shown) focus.innerHTML = shown = now;
+    };
+    // Nothing is revealed until the slider is touched, even without moving it
+    slider.addEventListener('pointerdown', update);
+    slider.addEventListener('input', update);
+    // Load the other frames after the page itself, so dragging is smooth
+    window.addEventListener('load', () => {
+      box.frames = Array.from({ length: 101 }, (_, i) => Object.assign(new Image(), { src: `{{ frames }}${i}.webp` }));
+    });
+  })();
+</script>

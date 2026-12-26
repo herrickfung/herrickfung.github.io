@@ -1,0 +1,144 @@
+// Lists of papers: /publications/ and the section on the landing page
+
+// Title on the left, filter box on the right
+.post-header.with-filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+
+  .post-title {
+    margin: 0;
+    font-size: 32px;
+  }
+}
+
+#bibsearch {
+  flex: 0 1 260px;
+  min-width: 0; // lets it shrink on very narrow phones
+  padding: 5px 12px;
+  color: var(--global-input-text-color);
+  background: var(--global-input-bg-color);
+  border: 1px solid var(--global-input-text-color);
+  border-radius: 6px;
+  outline: none;
+  box-shadow: rgba(0, 0, 0, 0.05) 0 1px 2px;
+  font-size: 0.9rem;
+}
+
+// Set by the filter (assets/js/bibsearch.js)
+.unloaded {
+  display: none !important;
+}
+
+::highlight(search) {
+  background-color: var(--global-theme-color);
+  color: var(--global-text-color);
+}
+
+.publications {
+  margin-top: 1.25rem;
+
+  // On the landing page the list follows the section heading directly
+  .home-section & {
+    margin-top: 0;
+  }
+
+  h2.bibliography {
+    margin: 1.5rem 0 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--global-divider-color);
+    font-size: 26px;
+  }
+
+  ol.bibliography {
+    margin-top: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+// One paper: title, authors, then venue and status on a single line.
+// The icons sit on the right, each in its own column. Every entry keeps both
+// columns free, so text never runs into them.
+.entry {
+  position: relative;
+  margin-bottom: 0.9rem;
+  padding-right: 100px;
+  line-height: 1.4;
+
+  .title {
+    font-weight: 500;
+  }
+
+  .author,
+  .periodical {
+    font-size: 0.9rem;
+    font-weight: 400;
+    opacity: 0.8;
+  }
+
+  // Herrick's name
+  .author > em {
+    border-bottom: 1px solid;
+    font-style: normal;
+  }
+
+  .more-authors {
+    border-bottom: 1px dashed;
+    cursor: pointer;
+  }
+
+  .periodical {
+    display: inline;
+    margin-right: 0.4rem;
+  }
+
+  .periodical + .status::before {
+    content: "· ";
+  }
+
+  .main-icon,
+  .extra-icon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0; // clickable over the full height of the entry
+    padding-top: 3px;
+    font-size: 36px;
+    line-height: 1;
+    color: var(--global-text-color);
+
+    &:hover {
+      color: var(--global-theme-color);
+    }
+
+    svg {
+      display: block; // keeps it level with the font icons
+    }
+  }
+
+  .main-icon {
+    right: 39px;
+    width: 36px;
+  }
+
+  // Phone: second icon under the first, so the text keeps its width
+  @media (max-width: 576px) {
+    padding-right: 54px;
+
+    .main-icon {
+      right: 0;
+    }
+
+    // Stacked: the first link stops where the second starts
+    .main-icon:has(~ a) {
+      bottom: auto;
+      height: 44px;
+    }
+
+    .main-icon ~ a {
+      top: 44px;
+    }
+  }
+}

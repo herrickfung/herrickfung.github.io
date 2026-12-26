@@ -1,41 +1,25 @@
 ---
 ---
 
-% research_area tags used on the Research page:
-%   confidence     -> Confidence & Metacognition
-%   individualdiff -> Individual Differences & Subjective Perception
-% Entries with no research_area tag still show on the Publications page,
-% they just don't belong to either Research-page topic.
-% selected = {true} additionally marks an entry to appear in the
-% "Selected Publications" list under its research_area on the Research page.
+% Shown on /publications/: articles, unpublished entries with the note "Under review", and inproceedings.
+% The home page picks its papers by author position (see _layouts/about.liquid).
+% research_area and selected are labels only; nothing on the site reads them.
 
 % ------------------------------------------------------------------
 % Journal Articles
 % ------------------------------------------------------------------
 
-@article{gao2026metametacognition,
+@article{gao2027metametacognition,
   title     = {Metacognition and meta-metacognition for common perceptual experiences},
   author    = {Gao, Y. and Fung, H. and Rahnev, D.},
   journal   = {Journal of Experimental Psychology: Human Perception and Performance},
-  year      = {2026},
-  note      = {In press},
-  doi       = {10.31234/osf.io/3jrmw},
+  year      = {2027},
+  volume    = {53},
+  number    = {1},
+  pages     = {47-62},
+  doi       = {10.1037/xhp0001469},
   code      = {https://osf.io/mtpbk/},
   research_area = {confidence}
-}
-
-@article{fung2025stimulusmanipulations,
-  title     = {Similarities and differences in the effect of different stimulus manipulations on accuracy and confidence},
-  author    = {Fung, H. and Shekhar, M. and Xue, K. and Rausch, M. and Rahnev, D.},
-  journal   = {Consciousness and Cognition},
-  year      = {2025},
-  volume    = {136},
-  pages     = {103942},
-  doi       = {10.1016/j.concog.2025.103942},
-  code      = {https://github.com/herrickfung/4m_data_code},
-  blog      = {https://dailyneuron.com/subjective-confidence-poor-judge-of-reality/},
-  research_area = {confidence},
-  selected  = {true}
 }
 
 @article{xue2026foldedx,
@@ -65,6 +49,19 @@
   selected  = {true}
 }
 
+@article{fung2025stimulusmanipulations,
+  title     = {Similarities and differences in the effect of different stimulus manipulations on accuracy and confidence},
+  author    = {Fung, H. and Shekhar, M. and Xue, K. and Rausch, M. and Rahnev, D.},
+  journal   = {Consciousness and Cognition},
+  year      = {2025},
+  volume    = {136},
+  pages     = {103942},
+  doi       = {10.1016/j.concog.2025.103942},
+  code      = {https://github.com/herrickfung/4m_data_code},
+  research_area = {confidence},
+  selected  = {true}
+}
+
 % ------------------------------------------------------------------
 % Preprints / Submitted Manuscripts
 % ------------------------------------------------------------------
@@ -74,7 +71,7 @@
   author    = {Fung, H. and Murty, N.A.R. and Rahnev, D.},
   year      = {2026},
   note      = {Under review},
-  html      = {https://www.biorxiv.org/content/10.64898/2026.02.10.705061},
+  pdf       = {https://www.biorxiv.org/content/10.64898/2026.02.10.705061},
   code      = {https://github.com/herrickfung/midb_data_code},
   research_area = {individualdiff},
   selected  = {true}
@@ -85,7 +82,7 @@
   author    = {Green, M.L. and Fung, H. and Rahnev, D.},
   year      = {2026},
   note      = {Under review},
-  html      = {https://osf.io/eqy6t/files/q6rp8},
+  pdf       = {https://osf.io/eqy6t/files/q6rp8},
   code      = {https://osf.io/eqy6t}
 }
 
@@ -94,7 +91,7 @@
   author    = {Wang, R. and Deb, M. and Abate, A. and Dipani, A. and Dudipala, K. and Chillarege, S. and Ravikanti, K. and Li, Y. and Al Tahan, H. and Koushik, R. and Mieczkowski, E. and Fung, H. and Kanwisher, N. and Murty, N.A.R.},
   year      = {2026},
   note      = {Under review},
-  html      = {https://www.biorxiv.org/content/10.64898/2026.09.15.751562v1}
+  pdf       = {https://www.biorxiv.org/content/10.64898/2026.09.15.751562v1}
 }
 
 % ------------------------------------------------------------------
@@ -146,8 +143,7 @@
   booktitle = {VSS2026},
   location  = {Florida},
   year      = {2026},
-  note      = {Talk},
-  video     = {https://youtu.be/KvrTyFxjHUg}
+  note      = {Talk}
 }
 
 @inproceedings{fung2026coco_omnisight,

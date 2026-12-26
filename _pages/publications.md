@@ -2,18 +2,10 @@
 layout: page
 permalink: /publications/
 title: Publications
-description: 
-nav: true
-nav_order: 3
+bib_filter: true # shows the filter box beside the title
 ---
 
-<!-- _pages/publications.md -->
-
-<!-- Bibsearch Feature -->
-
-{% include bib_search.liquid %}
-
-<div class="publications publications-page">
+<div class="publications">
 
 <h2 class="bibliography">Preprints</h2>
 {% bibliography --group_by none --query @unpublished[note=Under review] %}
