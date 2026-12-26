@@ -1,0 +1,11 @@
+{
+    "workbench.colorCustomizations": {
+        "commandCenter.border": "#15202b99",
+        "commandCenter.foreground": "#15202b",
+        "titleBar.activeBackground": "#f8f8f8",
+        "titleBar.activeForeground": "#15202b",
+        "titleBar.inactiveBackground": "#f8f8f899",
+        "titleBar.inactiveForeground": "#15202b99"
+    },
+    "peacock.color": "F8F8F8"
+}
