@@ -9,7 +9,6 @@ exclude:
   - Gemfile.lock
   - LICENSE
   - package.json
-  - README.md
   - tmp/
   - vendor/
 
