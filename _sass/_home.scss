@@ -87,7 +87,7 @@
     }
 
     .logo path {
-      animation: turn-red 0s 0.5s forwards;
+      animation: turn-red 0.01s 0.5s forwards; // not 0s: the minifier cuts it to 0, which is invalid
     }
   }
 
