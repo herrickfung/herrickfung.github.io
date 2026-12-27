@@ -1,0 +1,95 @@
+{% comment %}
+  Home logo. Thread: color climbs the stem, then runs along the letters to the rim, once per visit.
+  Pulse: a light runs the same way on hover or tap. Neither plays when the visitor asks for reduced motion.
+  Change the lengths in THREAD and PULSE. Path numbers below follow the order of the paths in logo.svg.
+{% endcomment %}
+<script>
+  (() => {
+    const THREAD = 2000, PULSE = 1200; // milliseconds
+    const svg = document.querySelector('.intro .logo');
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const paths = [...svg.querySelectorAll('path')];
+
+    // Distance of each path from the foot of the stem, measured along the thread: [path, side, from]
+    // side: 1 = entered at its start, -1 = at its end, larger = at that point, spreading both ways
+    // from: a distance, or [path] to carry on where that one ends
+    const edges = [];
+    [
+      [20, -1, 0], [19, 1, 305], [13, 120, 420], [18, 1, 468], // stem, F arm, H bar, F top
+      [14, 171, 540], [16, 69, 530], [15, -1, 691], [17, 1, 691], // H stems
+      [12, 1, [19]], [8, -1, [12]], [7, 1, [12]], [6, 1, [7]], [5, -1, [17]], // rim, right
+      [11, 1, [18]], [10, -1, [11]], [9, 1, [11]], // rim, top right
+      [4, -1, 711], [3, 1, 711], [0, 1, 731], [1, 1, [0]], [2, -1, [4]], // rim, left
+    ].forEach(([i, side, from]) => {
+      const length = paths[i].getTotalLength();
+      const start = from.length ? edges[from[0]].start + edges[from[0]].length : from;
+      edges[i] = { side, start, length };
+    });
+    const far = Math.max(...edges.map((e) => e.start + e.length));
+
+    // Extra copies of the logo: the unlit thread below, the glow and the light above
+    const copy = (name, below) => {
+      const g = document.createElementNS(svg.namespaceURI, 'g');
+      g.setAttribute('class', name);
+      g.append(...paths.map((p) => p.cloneNode()));
+      [...g.children].forEach((p) => p.removeAttribute('stroke'));
+      svg.insertBefore(g, below ? paths[0] : null);
+      return g;
+    };
+    const unlit = copy('unlit', true), glow = copy('glow'), light = copy('light');
+
+    // Show only the part of a path that lies between two distances from the foot of the stem
+    const show = (path, { side, start, length }, from, to) => {
+      const lo = Math.max(0, from - start), hi = to - start;
+      const spans = (side === 1 ? [[lo, hi]]
+        : side === -1 ? [[length - hi, length - lo]]
+        : lo ? [[side - hi, side - lo], [side + lo, side + hi]]
+        : [[side - hi, side + hi]]
+      ).map((s) => s.map((x) => Math.min(length, Math.max(0, x)))).filter(([a, b]) => hi > 0 && b > a);
+      path.style.visibility = spans.length ? '' : 'hidden';
+      if (!spans.length) return;
+      path.style.strokeDasharray = spans.flatMap(([a, b], i) => [b - a, spans[i + 1] ? spans[i + 1][0] - b : 9999]).join(' ');
+      path.style.strokeDashoffset = -spans[0][0];
+    };
+
+    let busy = false;
+    const play = (thread) => {
+      busy = true;
+      const tail = thread ? 90 : 260;
+      const draw = (t) => {
+        const eased = !thread ? 1 - (1 - t) ** 2 : t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2;
+        const tip = eased * (far + tail);
+        edges.forEach((e, i) => {
+          if (thread) show(paths[i], e, 0, tip);
+          if (thread) show(glow.children[i], e, tip - tail, tip);
+          show(light.children[i], e, tip - tail, tip);
+        });
+      };
+      let begin;
+      const step = (now) => {
+        begin ??= now;
+        const t = Math.min(1, (now - begin) / (thread ? THREAD : PULSE));
+        if (t < 1) {
+          draw(t);
+          requestAnimationFrame(step);
+        } else {
+          [unlit, glow, light].forEach((g) => (g.style.display = 'none'));
+          paths.forEach((p) => p.removeAttribute('style'));
+          busy = false;
+        }
+      };
+      draw(0);
+      unlit.style.display = glow.style.display = thread ? 'inline' : 'none';
+      light.style.display = 'inline';
+      requestAnimationFrame(step);
+    };
+
+    let played = false;
+    try {
+      played = sessionStorage.getItem('logo-played');
+      sessionStorage.setItem('logo-played', '1');
+    } catch {} // storage blocked: play on every load
+    if (!played && !still.matches) play(true);
+    svg.addEventListener('pointerenter', () => busy || still.matches || play(false));
+  })();
+</script>

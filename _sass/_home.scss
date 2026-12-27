@@ -15,6 +15,32 @@
     width: auto;
     height: 250px;
     max-height: 28vh;
+    overflow: visible; // room for the glow
+  }
+
+  // Animation layers (_includes/logo_animation.liquid), hidden while it is still
+  .unlit,
+  .glow,
+  .light {
+    display: none;
+  }
+
+  .unlit {
+    stroke: var(--logo-unlit-color);
+  }
+
+  .glow {
+    stroke: var(--logo-glow-color);
+    filter: blur(16px);
+    opacity: 0.9;
+  }
+
+  .light {
+    stroke: #fff;
+    stroke-width: 20px;
+    stroke-linecap: round;
+    filter: blur(7px);
+    opacity: 0.8;
   }
 
   h1 {

@@ -8,6 +8,8 @@
   --global-divider-color: rgba(0, 0, 0, 0.1);
   --global-input-bg-color: #fff;
   --global-input-text-color: #000;
+  --logo-unlit-color: #ddd5c6; // home logo before the color reaches it
+  --logo-glow-color: #ffc94d;
   --global-font-family: "Avenir Next", "Avenir", -apple-system, sans-serif;
 }
 
@@ -19,6 +21,8 @@ html[data-theme="dark"] {
   --global-divider-color: #424246;
   --global-input-bg-color: #e8e8e8;
   --global-input-text-color: #1c1c1d;
+  --logo-unlit-color: #575757;
+  --logo-glow-color: #ffe29a;
 
   .logo stop {
     stop-color: var(--dark);
