@@ -44,7 +44,7 @@ external_links:
   target: _blank
 
 # Publications: _bibliography/papers.bib, drawn by _layouts/bib.liquid
-max_author_limit: 3 # the rest sit behind "and N more authors"
+max_author_limit: 20 # any past this sit behind "and N more authors"
 scholar:
   last_name: [Fung] # underlined in the author list
   first_name: [Herrick, H., H.H.Y.]
