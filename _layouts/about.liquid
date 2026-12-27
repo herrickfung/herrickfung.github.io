@@ -40,6 +40,7 @@ layout: default
 
 <section class="home-section" id="about">
   <h2>About me</h2>
+  <h3><a href="{{ '/assets/pdf/herrickfung_cv.pdf' | relative_url }}" target="_blank" rel="noopener">Click here for my CV</a></h3>
   <img class="profile" src="{{ '/assets/img/herrick.webp' | relative_url }}" width="220" height="220" alt="{{ site.title }}">
   {{ content }}
   {% include social.liquid %}
@@ -52,15 +53,23 @@ layout: default
     { rootMargin: '-60px 0px 0px' }
   ).observe(document.querySelector('.intro h1'));
 
-  // Nav bar: mark the section being read, i.e. the last one whose top has passed a third of the screen
+  // Nav clicks: center each section below the nav bar, with just enough space around it to hide its neighbors.
+  // Margins of neighbors collapse, so they share one gap. Sections taller than the window start at the top.
   const sections = [...document.querySelectorAll('.home-section')];
+  const centerSections = () => {
+    const bar = 60;
+    sections.forEach((s) => {
+      const space = (document.documentElement.clientHeight - bar - s.offsetHeight) / 2;
+      s.style.scrollMarginTop = bar + Math.max(30, space) + 'px';
+      s.style.marginBlock = Math.max(48, space) + 'px';
+    });
+  };
+  addEventListener('resize', centerSections);
+  centerSections();
+
+  // Nav bar: mark the section being read, i.e. the last one whose top has passed the middle of the screen
   const markSection = () => {
-    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-    // On tall screens the page can end before a clicked section reaches the top, so the click decides there
-    const clicked = sections.find((s) => location.hash === '#' + s.id && s.getBoundingClientRect().top >= 0);
-    const current = atEnd
-      ? clicked || sections.at(-1)
-      : sections.findLast((s) => s.getBoundingClientRect().top <= innerHeight / 3);
+    const current = sections.findLast((s) => s.getBoundingClientRect().top <= innerHeight / 2);
     document.querySelectorAll('.navbar .nav-link[href*="#"]').forEach((link) => {
       if (current && link.hash === '#' + current.id) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
@@ -68,6 +77,5 @@ layout: default
   };
   addEventListener('scroll', markSection, { passive: true });
   addEventListener('resize', markSection);
-  addEventListener('hashchange', markSection);
   markSection();
 </script>
