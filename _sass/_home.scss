@@ -69,6 +69,64 @@
   }
 }
 
+// 404 page: the intro layout, with text the size of the home sections
+.intro.not-found {
+  min-height: calc(100svh - 220px); // leaves room for the footer, so the page does not scroll
+  padding-bottom: 0;
+  margin-bottom: 0;
+  text-wrap: balance; // no single word left on the last line
+
+  .logo {
+    height: 160px;
+  }
+
+  // The error: the logo turns red and shakes its head
+  @media (prefers-reduced-motion: no-preference) {
+    .logo {
+      animation: shake 0.6s 0.5s;
+    }
+
+    .logo path {
+      animation: turn-red 0s 0.5s forwards;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo path {
+      stroke: var(--logo-error-color);
+    }
+  }
+
+  h1 {
+    font-size: 32px;
+    line-height: 1.2;
+  }
+
+  .desc {
+    font-size: 20px;
+  }
+}
+
+@keyframes turn-red {
+  to {
+    stroke: var(--logo-error-color);
+  }
+}
+
+@keyframes shake {
+  15%,
+  50% {
+    transform: translateX(-12px);
+  }
+  32%,
+  68% {
+    transform: translateX(12px);
+  }
+  84% {
+    transform: translateX(-5px);
+  }
+}
+
 // Home: sections below the intro
 .home-section {
   display: flow-root;
