@@ -54,15 +54,18 @@ layout: default
     { rootMargin: '-60px 0px 0px' }
   ).observe(document.querySelector('.intro h1'));
 
-  // Nav clicks: center each section below the nav bar, with just enough space around it to hide its neighbors.
-  // Margins of neighbors collapse, so they share one gap. Sections taller than the window start at the top.
+  // Nav clicks: center each section below the nav bar. Sections taller than the window start at the top.
+  // The gap between sections grows with the window, up to 200px. Margins of neighbors collapse, so they share one gap.
+  // The last section keeps all the space below it, so it can still be centered.
   const sections = [...document.querySelectorAll('.home-section')];
   const centerSections = () => {
     const bar = 60;
     sections.forEach((s) => {
       const space = (document.documentElement.clientHeight - bar - s.offsetHeight) / 2;
       s.style.scrollMarginTop = bar + Math.max(30, space) + 'px';
-      s.style.marginBlock = Math.max(48, space) + 'px';
+      const gap = Math.max(48, space);
+      s.style.marginTop = Math.min(200, gap) + 'px';
+      s.style.marginBottom = (s === sections.at(-1) ? gap : Math.min(200, gap)) + 'px';
     });
   };
   addEventListener('resize', centerSections);
