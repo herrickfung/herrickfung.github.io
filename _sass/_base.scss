@@ -84,8 +84,8 @@ a {
 
 .navbar {
   min-height: 60px; // same height on every page and on phones
-  padding-top: 7px;
-  padding-bottom: 7px;
+  padding-top: 6px;
+  padding-bottom: 6px;
   box-shadow: none;
   border-bottom: 1px solid var(--global-divider-color);
   background-color: var(--global-bg-color);
@@ -93,6 +93,17 @@ a {
   .nav-link,
   .navbar-brand {
     font-weight: 700 !important;
+  }
+
+  // 5% over the defaults (1rem, 1.25rem): Outfit runs narrower than Avenir Next
+  .nav-link {
+    font-size: 1.05rem;
+    white-space: nowrap;
+  }
+
+  .navbar-brand {
+    margin-right: 0; // keeps the bar on one row on small phones
+    font-size: 1.3125rem;
   }
 }
 
@@ -194,8 +205,13 @@ a {
     box-sizing: content-box;
     width: 1em;
     height: 1em;
-    padding: 12px 0 0 10px;
+    padding: 11px 10px;
     fill: currentColor;
+  }
+
+  // Lines the icon up with the right edge of the page
+  @media (min-width: 576px) {
+    margin-right: -10px;
   }
 
   html:not([data-theme="dark"]) & .moon,

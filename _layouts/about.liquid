@@ -7,7 +7,7 @@ layout: default
   <header>
     <h1>{{ site.title }}</h1>
     <p class="desc">{{ page.subtitle }}</p>
-    {% include social.liquid %}
+    {% include social.liquid cv=true %}
   </header>
   <a class="arrow" href="#research" aria-label="Scroll to Research"><i class="fa-solid fa-chevron-down"></i></a>
 </div>
@@ -19,7 +19,7 @@ layout: default
 </section>
 
 <section class="home-section" id="publications">
-  <h2>Selected publications</h2>
+  <h2>Publications</h2>
   <h3><a href="{{ '/publications/' | relative_url }}">Click here for all publications</a></h3>
   {% comment %}
     First-author papers, then co-first (Fung*), each newest year first, at most 5 in total.

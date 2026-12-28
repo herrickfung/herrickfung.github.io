@@ -1,35 +1,85 @@
+{% comment %}
+  answers_url: the Google script that saves the answers (_scripts/slider_answers.gs)
+{% endcomment %}
+{% assign answers_url = 'https://script.google.com/macros/s/AKfycbxOa18da22v15l1ATXudqn4ZYf4toddK4xnxkN_PXMQrPGdMXAvrXRyswrWB4fTZmuJug/exec' %}
 {% assign frames = '/assets/img/morph/' | relative_url %}
-<div class="morph">
-  <img src="{{ frames }}50.webp" width="440" height="440" alt="An animal that changes from a cat to a dog as you move the slider">
-  <div class="morph-side">
-    <h3>Is this a cat? or a dog?</h3>
-    <h4>Drag the slider to learn more</h4>
-    <input type="range" min="0" max="100" value="50" autocomplete="off" aria-label="Morph from cat to dog">
-    <p class="morph-focus" aria-live="polite"></p>
+<div class="demo">
+  <div class="morph">
+    <figure>
+      <img src="{{ frames }}0.webp" width="440" height="440" alt="An animal that changes from a cat to a dog as you move the slider">
+      <figcaption>You switched here</figcaption>
+    </figure>
+    <div class="morph-side">
+      <h4>When does the cat become a dog?</h4>
+      <p>Drag the slider to the point where it changes for you</p>
+      <input type="range" min="0" max="100" value="0" autocomplete="off" aria-label="Morph from cat to dog">
+      <button type="button">See where others switch</button>
+      <p class="morph-nudge" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="morph-answer" aria-live="polite" hidden>
+    <figure><img width="440" height="440" alt=""><figcaption>Most people switch here</figcaption></figure>
+    <div>
+      <p class="morph-comment"></p>
+      <h4>These are what I study ...</h4>
+      <ul>
+        <li>Would all of us switch at the same point?</li>
+        <li>Why do some choices feel more certain than others?</li>
+        <li>Would AI switch at the same point, and be as certain?</li>
+      </ul>
+    </div>
   </div>
 </div>
 <script>
   (() => {
-    const box = document.querySelector('.morph');
-    const [img, focus, slider] = ['img', '.morph-focus', 'input'].map((s) => box.querySelector(s));
-    // One text per third of the slider, each up to and including its position
-    const texts = [
-      [33, '<strong>Confidence and metacognition</strong><br>Are you certain that this is a cat?'],
-      [66, '<strong>Individual differences and subjective perception</strong><br>You may see a cat, but do you think others will agree?'],
-      [100, '<strong>Human and AI</strong><br>Do you think neural networks will see and decide this is a dog like we do?'],
-    ];
-    let shown;
-    const update = () => {
-      img.src = `{{ frames }}${slider.value}.webp`;
-      const now = texts.find(([end]) => slider.value <= end)[1];
-      if (now !== shown) focus.innerHTML = shown = now;
-    };
-    // Nothing is revealed until the slider is touched, even without moving it
-    slider.addEventListener('pointerdown', update);
-    slider.addEventListener('input', update);
-    // Load the other frames after the page itself, so dragging is smooth
+    const box = document.querySelector('.demo');
+    const [img, slider, submit, nudge, answer] = ['img', 'input', 'button', '.morph-nudge', '.morph-answer'].map((s) => box.querySelector(s));
+    const frame = (point) => `{{ frames }}${point}.webp`;
+
+    // Where most people switch: Herrick's guess, until there are enough real answers to use their average
+    let others = 35;
+    const enough = 20;
     window.addEventListener('load', () => {
-      box.frames = Array.from({ length: 101 }, (_, i) => Object.assign(new Image(), { src: `{{ frames }}${i}.webp` }));
+      fetch('{{ answers_url }}', { credentials: 'omit' })
+        .then((response) => response.json())
+        .then((points) => {
+          if (points.length >= enough) others = Math.round(points.reduce((sum, p) => sum + p, 0) / points.length);
+        })
+        .catch(() => {}); // offline or blocked: the guess stays
+      // Load the other frames after the page itself, so dragging is smooth
+      box.frames = Array.from({ length: 101 }, (_, i) => Object.assign(new Image(), { src: frame(i) }));
+    });
+
+    // Moving the slider clears the last answer
+    slider.addEventListener('input', () => {
+      img.src = frame(slider.value);
+      nudge.textContent = '';
+      box.classList.remove('submitted');
+    });
+
+    // gap: how much later than most people the visitor switched
+    const comment = (gap) => {
+      if (Math.abs(gap) <= 10) return "You're close! Great minds see alike.";
+      if (Math.abs(gap) <= 20) return gap < 0 ? "Not far off. You're quick to call it a dog." : 'Not far off. You gave the cat a fair chance.';
+      return gap < 0 ? "You're far off! Do you see dogs everywhere?" : "You're far off! That cat has been barking for a while.";
+    };
+
+    submit.addEventListener('click', () => {
+      // The two ends are a plain cat and a plain dog, so not an answer: nothing is shown or saved
+      if (slider.value === '0' || slider.value === '100') {
+        nudge.textContent = slider.value === '0' ? "That's still 100% cat. Drag the slider first!" : "That's 100% dog. You missed the switch!";
+        return;
+      }
+      answer.querySelector('.morph-comment').textContent = comment(slider.value - others);
+      answer.querySelector('img').src = frame(others);
+      answer.hidden = false;
+      box.classList.add('submitted');
+      // Only a visitor's first answer is saved: later ones may be swayed by the comparison
+      if (localStorage.getItem('morph-answered')) return;
+      localStorage.setItem('morph-answered', slider.value);
+      {% if jekyll.environment == 'production' %}
+      fetch('{{ answers_url }}', { method: 'POST', body: slider.value, credentials: 'omit', keepalive: true }).catch(() => {});
+      {% endif %}
     });
   })();
 </script>

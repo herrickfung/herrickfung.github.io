@@ -11,7 +11,8 @@
   --logo-unlit-color: #ddd5c6; // home logo before the color reaches it
   --logo-glow-color: #ffc94d;
   --logo-error-color: #c0342b; // 404 page
-  --global-font-family: "Kumbh Sans", sans-serif;
+  --demo-others-color: #9b1b2b; // dark red: "Most people switch here" and the comments
+  --global-font-family: "Outfit", sans-serif;
 }
 
 html[data-theme="dark"] {
@@ -25,6 +26,7 @@ html[data-theme="dark"] {
   --logo-unlit-color: #575757;
   --logo-glow-color: #ffe29a;
   --logo-error-color: #f0857b;
+  --demo-others-color: #f0857b; // lighter, so it stays readable on dark
 
   .logo stop {
     stop-color: var(--dark);

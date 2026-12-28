@@ -159,12 +159,16 @@
   }
 }
 
-// Email, Scholar, GitHub, Bluesky: in the intro and under About me
+// Email, Scholar, GitHub, Bluesky: in the intro (plus the CV) and under About me
 .contact-icons {
   display: flex;
   justify-content: center;
-  gap: 1.25rem;
+  gap: unquote("min(1.25rem, 4.5vw)"); // tighter on small phones, so all five fit
   line-height: 1;
+
+  svg {
+    display: block; // keeps it level with the font icons
+  }
 
   a {
     color: var(--global-text-color);
@@ -176,67 +180,119 @@
   }
 }
 
-// Cat to dog slider in the Research section
-.morph {
-  display: flex;
-  align-items: flex-start; // from the top, so the slider stays put when the text changes
-  gap: 2.5rem;
+// Interactive demo in the Research section: cat to dog slider, then the comparison
+.demo {
   margin-bottom: 1.5rem;
 
-  img {
-    flex: none;
-    width: 220px; // same size as the About me photo
-    height: auto;
-  }
-
-  .morph-side {
-    flex: 1;
-    min-width: 0;
-    padding-top: 0.75rem;
-  }
-
-  h3 {
-    font-size: 26px;
+  h4 {
+    margin-bottom: 0.25rem;
+    font-size: 22px;
     font-weight: 700;
   }
 
-  h4 {
-    margin-bottom: 0.75rem;
-    font-size: 20px;
-    font-weight: 500;
+  p {
+    margin: 0;
+  }
+}
+
+// Two rows with the same columns: photo and slider, then the comparison and the questions
+.morph,
+.morph-answer {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+
+  > div {
+    flex: 1;
+    min-width: 0;
   }
 
-  .morph-focus {
-    min-height: 4.5em; // three lines, so the page below stays put when the text changes
-    margin: 0.5rem 0 0;
-    line-height: 1.5;
-
-    strong {
-      font-weight: 700;
-    }
-
-    @media (max-width: 991px) {
-      min-height: 6em; // the longest name wraps
-    }
+  figure {
+    flex: none;
+    width: 220px; // same size as the About me photo
+    margin: 0;
+    text-align: center;
   }
 
-  input {
-    display: block;
+  img {
     width: 100%;
-    height: 32px;
-    accent-color: var(--global-theme-color);
-    cursor: pointer;
+    height: auto;
+  }
+
+  figcaption {
+    margin-top: 0.25rem;
+    font-size: 18px;
+    font-weight: 700;
   }
 
   @media (max-width: 767px) {
     flex-direction: column;
-    align-items: center;
-    gap: 1rem;
+    gap: 0.75rem;
 
-    .morph-side {
+    > div {
       width: 100%;
-      padding-top: 0;
     }
+  }
+}
+
+// Shown on submit. They keep their space while dragging again, so the page stays put
+.demo:not(.submitted) {
+  figcaption,
+  .morph-answer {
+    visibility: hidden;
+  }
+}
+
+.morph {
+  input {
+    display: block;
+    width: 100%;
+    height: 32px;
+    margin-top: 0.5rem;
+    accent-color: var(--global-theme-color);
+    cursor: pointer;
+  }
+
+  button {
+    display: block;
+    margin: 0.5rem auto 0; // centered under the slider
+    padding: 0.3rem 1.1rem;
+    border: 0;
+    border-radius: 6px;
+    background-color: var(--global-theme-color);
+    color: var(--global-bg-color);
+    font-weight: 700;
+  }
+
+  .morph-nudge {
+    min-height: 1.5em; // keeps its space, so the button stays put
+    margin-top: 0.5rem;
+    color: var(--demo-others-color);
+    font-weight: 700;
+    text-align: center;
+  }
+}
+
+.morph-answer {
+  margin-top: 1rem;
+
+  figcaption,
+  .morph-comment {
+    color: var(--demo-others-color);
+  }
+
+  .morph-comment {
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.25rem;
   }
 }
 
