@@ -1,5 +1,5 @@
 {% comment %}
-  Home logo. Thread: color climbs the stem, then runs along the letters to the rim, once per visit.
+  Home logo. Thread: the logo draws itself from nothing, up the stem, then along the letters to the rim, once per visit.
   Pulse: a light runs the same way on hover or tap. Neither plays when the visitor asks for reduced motion.
   Change the lengths in THREAD and PULSE. Path numbers below follow the order of the paths in logo.svg.
 {% endcomment %}
@@ -27,16 +27,16 @@
     });
     const far = Math.max(...edges.map((e) => e.start + e.length));
 
-    // Extra copies of the logo: the unlit thread below, the glow and the light above
-    const copy = (name, below) => {
+    // Extra copies of the logo on top of it: the glow and the light
+    const copy = (name) => {
       const g = document.createElementNS(svg.namespaceURI, 'g');
       g.setAttribute('class', name);
       g.append(...paths.map((p) => p.cloneNode()));
       [...g.children].forEach((p) => p.removeAttribute('stroke'));
-      svg.insertBefore(g, below ? paths[0] : null);
+      svg.append(g);
       return g;
     };
-    const unlit = copy('unlit', true), glow = copy('glow'), light = copy('light');
+    const glow = copy('glow'), light = copy('light');
 
     // Show only the part of a path that lies between two distances from the foot of the stem
     const show = (path, { side, start, length }, from, to) => {
@@ -73,13 +73,13 @@
           draw(t);
           requestAnimationFrame(step);
         } else {
-          [unlit, glow, light].forEach((g) => (g.style.display = 'none'));
+          [glow, light].forEach((g) => (g.style.display = 'none'));
           paths.forEach((p) => p.removeAttribute('style'));
           busy = false;
         }
       };
       draw(0);
-      unlit.style.display = glow.style.display = thread ? 'inline' : 'none';
+      glow.style.display = thread ? 'inline' : 'none';
       light.style.display = 'inline';
       requestAnimationFrame(step);
     };

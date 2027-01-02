@@ -19,14 +19,9 @@
   }
 
   // Animation layers (_includes/logo_animation.liquid), hidden while it is still
-  .unlit,
   .glow,
   .light {
     display: none;
-  }
-
-  .unlit {
-    stroke: var(--logo-unlit-color);
   }
 
   .glow {
